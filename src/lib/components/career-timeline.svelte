@@ -71,6 +71,21 @@
 
 	const shown = $derived(entries.slice(0, visible));
 
+	// Health-check each live link; color the link by status.
+	let linkStates = $state<Record<string, 'live' | 'dead'>>({});
+	$effect(() => {
+		const ac = new AbortController();
+		for (const e of entries) {
+			if (!e.live) continue;
+			const url = e.live;
+			fetch(`/api/link-status?url=${encodeURIComponent(url)}`, { signal: ac.signal })
+				.then((r) => r.json())
+				.then((d) => { linkStates = { ...linkStates, [url]: d.ok ? 'live' : 'dead' }; })
+				.catch(() => { linkStates = { ...linkStates, [url]: 'dead' }; });
+		}
+		return () => ac.abort();
+	});
+
 	// Rail spans first→last dot. RO fires once on observe and on every size
 	// change (fonts, reflow, viewport), so no rAF/resize-listener needed.
 	function railSync(el: HTMLElement) {
@@ -110,9 +125,9 @@
 			<p class="note">{e.note}</p>
 			{#if e.live}
 				<span class="live">
-					<a href={e.live} target="_blank" rel="noopener noreferrer">
+					<a href={e.live} target="_blank" rel="noopener noreferrer" class:dead={linkStates[e.live] === 'dead'} class:checking={linkStates[e.live] !== 'live' && linkStates[e.live] !== 'dead'}>
 						<span class="live-text">{e.linkText ?? liveUrl}</span>
-						<iconify-icon icon="line-md:external-link" width="20" height="20" aria-hidden="true"></iconify-icon>
+						<iconify-icon icon={linkStates[e.live] === 'dead' ? 'line-md:close-circle' : 'line-md:external-link'} width="20" height="20" aria-hidden="true"></iconify-icon>
 					</a>
 				</span>
 			{/if}
@@ -257,10 +272,6 @@
 		font-size: 1.1rem;
 		color: var(--contrast);
 	}
-	/* keep the corner link clear of long role titles */
-	.entry:has(.live) h3 {
-		padding-right: 2.5rem;
-	}
 	.note {
 		grid-column: 2;
 		grid-row: 2;
@@ -271,9 +282,12 @@
 		background: transparent;
 		padding: 0;
 	}
+	/* keep the corner link clear of long role titles */
+	.entry:has(.live) h3 {
+		padding-right: 2.5rem;
+	}
 	.live {
 		position: absolute;
-		/* optical nudge: line-box center reads slightly high vs the glyphs */
 		top: 0.125rem;
 		right: 0;
 		margin: 0;
@@ -284,7 +298,6 @@
 	.live a {
 		display: inline-flex;
 		align-items: center;
-		/* match the role title's line box so the icon centers on its text */
 		height: calc(1.1rem * var(--line-height));
 		color: var(--accent-dim);
 		text-decoration: none;
@@ -294,7 +307,22 @@
 		color: var(--accent);
 		opacity: 0.8;
 	}
-	/* label hidden by default, slides out on hover/focus */
+	.live a.dead,
+	.live a.dead iconify-icon,
+	.live a.dead .live-text {
+		color: #ff6b6b;
+	}
+	.live a.checking {
+		color: var(--contrast);
+		animation: tl-pulse 1.2s ease-in-out infinite;
+	}
+	.live a.checking .live-text {
+		color: var(--contrast);
+	}
+	@keyframes tl-pulse {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.4; }
+	}
 	.live-text {
 		display: inline-block;
 		max-width: 0;
@@ -306,7 +334,6 @@
 		color: var(--hyperlink);
 		transition: max-width 0.25s ease, opacity 0.2s ease, margin-right 0.25s ease;
 	}
-	/* slide the label out only where hover exists; touch stays icon-only */
 	@media (hover: hover) {
 		.entry:hover .live-text,
 		.live a:focus-visible .live-text {
@@ -321,7 +348,6 @@
 		padding: 0.3rem;
 		color: var(--hyperlink);
 	}
-	/* fatten the tap target on touch to ~44px without touching desktop visuals */
 	@media (hover: none) {
 		.live a iconify-icon {
 			padding: 0.75rem;

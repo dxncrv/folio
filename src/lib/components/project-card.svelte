@@ -1,6 +1,8 @@
 <script lang="ts">
-    import { slugify, tidyLink } from '$lib';
+    import { slugify } from '$lib';
     import ProjectTags from './project-tags.svelte';
+    import LiveLink from './live-link.svelte';
+    import ph from '$lib/images/ph.png';
     import { env } from '$env/dynamic/public';
     
     let { project } = $props();
@@ -18,11 +20,19 @@
         studyLink: 'projects/' + (project.slug || slugify(project.title)),
         imageSrc: project.image && project.collectionId && project.id 
             ? getPBFileUrl(project.collectionId, project.id, project.image, '600x0')
-            : '',
-        tidyLink: tidyLink(project.link)
+            : ph
     });
+
+    // No image means no onload/onerror ever fires; give the skeleton a graceful timeout.
+    $effect(() => {
+        if (utils.imageSrc) return;
+        const t = setTimeout(() => { imageLoaded = true; }, 1500);
+        return () => clearTimeout(t);
+    });
+
 </script>
 
+<LiveLink link={project.link} />
 <div class="project">
     <!-- Project metadata -->
     <a data-sveltekit-preload-data href={utils.studyLink}>
@@ -70,6 +80,10 @@
     .project:hover {
         border-color: var(--accent);
     }
+
+
+
+
 
     a {
         display: flex;

@@ -5,7 +5,6 @@
 	import Stack from '$lib/components/stack.svelte';
 	import Card from '$lib/components/project-card.svelte';
 	import { Projects } from '$lib/store.svelte';
-	import { tidyLink } from '$lib';
 	import { goto } from '$app/navigation';
 
 	$effect(() => {
@@ -57,9 +56,6 @@
 	<div class="works-grid">
 		{#each works as project (project.title)}
 			<div class="work">
-				{#if project.link}
-					<a class="live" href={project.link} target="_blank" rel="noopener noreferrer">{tidyLink(project.link)} <iconify-icon icon="line-md:external-link-rounded" width="16" height="16"></iconify-icon></a>
-				{/if}
 				<Card {project} />
 			</div>
 		{/each}
@@ -178,21 +174,6 @@
 		gap: 0.5rem;
 	}
 
-	.live {
-		align-self: center;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		padding-bottom: 0.5rem;
-		font-family: var(--font-ui);
-		font-size: 1rem;
-		color: var(--hyperlink);
-		text-decoration: none;
-	}
-
-	.live:hover {
-		color: var(--accent);
-	}
 
 	.see-more {
 		text-align: center;

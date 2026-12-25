@@ -22,11 +22,13 @@ export const GET: RequestHandler = withHandler(async ({ locals, setHeaders }) =>
 });
 
 export const POST: RequestHandler = withAdmin(async ({ request, locals }) => {
-	const project: Project = await request.json();
+	const project: any = await request.json();
 	if (!project.title) {
 		return { error: 'Invalid project data' } as any;
 	}
-	await locals.pb.collection('projects').create(project);
+	// `study` is a separate relation, not a projects field — strip it before create.
+	const { study, ...rest } = project;
+	await locals.pb.collection('projects').create(rest);
 	invalidateProjectsCache();
 	return await fetchProjects(locals.pb);
 });

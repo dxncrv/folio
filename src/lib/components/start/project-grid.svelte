@@ -40,7 +40,7 @@ function showCreateForm() {
 	const template = {
 		"title": "New Project",
 		"tags": ["Design"],
-		"image": "ph",
+		"image": "",
 		"link": "",
 		"git": "",
 		"yt": "",

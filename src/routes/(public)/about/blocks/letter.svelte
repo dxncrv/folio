@@ -97,6 +97,22 @@
 			}, 0);
 		}
 	});
+
+	// Health-check external links in the letter; pulse while checking, color by status.
+	$effect(() => {
+		if (!browser || isLoading) return;
+		const ac = new AbortController();
+		const anchors = document.querySelectorAll('.letter a[href^="http"]');
+		anchors.forEach((a) => {
+			const el = a as HTMLAnchorElement;
+			el.classList.add('checking');
+			fetch(`/api/link-status?url=${encodeURIComponent(el.href)}`, { signal: ac.signal })
+				.then((r) => r.json())
+				.then((d) => { el.classList.remove('checking'); el.classList.add(d.ok ? 'live' : 'dead'); })
+				.catch(() => { el.classList.remove('checking'); el.classList.add('dead'); });
+		});
+		return () => ac.abort();
+	});
 </script>
 
 <div class="letter">
@@ -351,6 +367,13 @@
 
 	:global(.letter a:hover) {
 		color: var(--accent);
+	}
+	:global(.letter a.checking) {
+		color: var(--contrast);
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	:global(.letter a.dead) {
+		color: #ff6b6b;
 	}
 
 	/* Blockquote Styles */

@@ -48,12 +48,13 @@
 			throw new Error(`Project with slug "${targetSlug}" not found`);
 		}
 		
-		projects[projectIndex].study = newContent;
-		
-		await fetchJson('/api/projects', {
+		const target = projects[projectIndex];
+		target.study = newContent;
+
+		await fetchJson(`/api/projects/${encodeURIComponent(target.title)}`, {
 			method: 'PUT',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(projects)
+			body: JSON.stringify(target)
 		});
 	}
 
