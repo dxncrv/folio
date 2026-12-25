@@ -9,7 +9,11 @@ async function fetchProjects(pb: any) {
 		expand: 'studies',
 		skipTotal: true
 	});
-	return items;
+	// Flatten the expanded study relation into a `study` string for the editor.
+	return items.map((it: any) => {
+		const study = Array.isArray(it.expand?.studies) ? it.expand.studies[0] : it.expand?.studies;
+		return { ...it, study: study?.content || '' };
+	});
 }
 
 export const GET: RequestHandler = withHandler(async ({ locals, setHeaders }) => {
