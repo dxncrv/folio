@@ -12,7 +12,9 @@
 <footer>
 	<p>
 	<iconify-icon icon="ic:twotone-copyright" width="18" height="18" aria-label="copyright"></iconify-icon>
-		2025 with ♡ by @dxncrv
+		{new Date().getFullYear()} with
+		<iconify-icon icon="line-md:heart-filled" width="18" height="18" aria-label="love"></iconify-icon>
+		by @dxncrv
 	<a href="/start" aria-label="start page">
 		<iconify-icon icon="ic:twotone-admin-panel-settings" width="18" height="18" aria-label="start page"></iconify-icon>
 	</a>

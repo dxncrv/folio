@@ -66,7 +66,7 @@ export const SITE_URL = 'https://dxncrv.com';
  */
 export const SITE_AUTHOR = {
 	name: 'Aashay Mehta',
-	jobTitle: 'UX Engineer',
+	jobTitle: 'Full-Stack Developer & UX Engineer',
 	url: SITE_URL,
 	socials: [
 		'https://github.com/dxncrv',

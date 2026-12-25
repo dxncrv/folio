@@ -1,6 +1,6 @@
 <script lang=ts>
     import { deriveSlug } from '$lib';
-    import { Projects } from '$lib/store.svelte';
+    import { Projects, type SelectedProject } from '$lib/store.svelte';
     import { page } from '$app/state';
     import type { Project } from '$lib/types';
 
@@ -13,7 +13,7 @@
     // Use store data if available (client-side), otherwise fallback to server props for SSR
     const project = $derived(
         Projects.all.length > 0 
-            ? Projects.selected.find((p: Project) => deriveSlug(p) === page.params.slug)
+            ? Projects.selected.find((p: SelectedProject) => deriveSlug(p) === page.params.slug)
             : serverProject
     );
 

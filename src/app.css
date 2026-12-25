@@ -30,7 +30,8 @@ html {
 :root {
 	--accent: hsl(140, 84%, 80%);
 	--accent-dim: hsl(180, 59%, 40%);
-	
+	--hyperlink: hsl(200, 100%, 62%);
+
 	--body-bg: hsl(0, 0%, 8%);
 	--bg: hsl(220, 9%, 13%);
 	--font-dim: hsl(217, 10%, 25%);
@@ -80,6 +81,7 @@ html {
 [data-theme='light'] {
 	--accent: hsl(200, 100%, 40%);
 	--accent-dim: hsl(215, 59%, 40%);
+	--hyperlink: hsl(200, 100%, 40%);
 
 	--body-bg: hsl(15, 20%, 93.5%);
 	--bg: hsl(0, 0%, 100%);

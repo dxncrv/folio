@@ -1,13 +1,14 @@
 <script lang="ts">
 	import Socials from '$lib/components/socials.svelte';
+	import CareerTimeline from '$lib/components/career-timeline.svelte';
 	import { getCanonicalUrl, DEFAULT_OG_IMAGE } from '$lib/seo';
 </script>
 <svelte:head>
 	<title>Home - Aashay Mehta</title>
-	<meta name="description" content="UX Engineer bridging design and code with psychology-backed precision. 5+ years creating award-winning digital experiences from research to development." />
+	<meta name="description" content="Full-stack developer with UX experience. 9+ years building accessible, multilingual, production-shipped web platforms from research to deployment." />
 	<link rel="canonical" href={getCanonicalUrl('/')} />
-	<meta property="og:title" content="Aashay Mehta - UX Engineer | Designer & Full-Stack Developer" />
-	<meta property="og:description" content="I think like a researcher, design like an architect, and code like an engineer. UX Engineer with 5+ years building user-centered digital experiences." />
+	<meta property="og:title" content="Aashay Mehta - Full-Stack Developer & UX Engineer" />
+	<meta property="og:description" content="I think like a researcher, design like an architect, and code like an engineer. Full-stack developer with UX experience across 9+ years of user-centered digital work." />
 	<meta property="og:image" content={`${getCanonicalUrl('')}${DEFAULT_OG_IMAGE}`} />
 	<meta property="og:image:width" content="800" />
 	<meta property="og:image:height" content="800" />
@@ -20,6 +21,9 @@
 	<!-- <p>I make webs</p> -->
 	<h1>Aash</h1>
 	<Socials />
+	<div class="timeline-wrap">
+		<CareerTimeline />
+	</div>
 </main>
 
 <style>
@@ -35,6 +39,13 @@
 		justify-content: center;
 		align-items: center;
 		gap: 1rem;
+		padding: 2rem 1rem 4rem;
+	}
+
+	.timeline-wrap {
+		width: min(900px, 100%);
+		margin-top: 4rem;
+		padding: 0 0.5rem;
 	}
 
 	@media (max-width: 768px) {

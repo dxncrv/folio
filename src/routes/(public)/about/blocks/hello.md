@@ -1,9 +1,5 @@
 ## I'm Aashay Mehta,
 
-A **Design Engineer**, mainly focused on websites across the full stack, plus database and cloud infrastructure. Currently, self-employed and working with health related nonprofit orgs, and a research lab.
+Senior Full-stack Engineer, more than 9 years in the industry with 5+ years in Vancouver, shipping public-facing health and research adjacent software solutions.
 
-## `0.49 FTE` - [Consulting](./about#resume)
-
-**Fullstack Engineer** @ HeartLife  
-**Software Developer** @ ALIVE Lab  
-**Fullstack Developer** @ The SOGC
+Digital products that get accessed world-wide daily at [HeartLife Foundation](https://heartlife.com) and [Medication Abortion in Canada](https://caps.sogc.org), used by founders through the [HeartLife Dashboard](https://heartlife.com/admin), or deployed in classrooms like the [ALIVE Project](https://jillianne.ca/research/alive-project) and [Fire Investigation Simulation](https://firesim.jibc.ca).

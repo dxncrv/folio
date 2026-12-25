@@ -167,6 +167,9 @@
 		position: relative;
 		transition: color 0.5s;
 	}
+	.tab:focus {
+		outline: none;
+	}
 	.tab:hover:not(.loading) {
 		color: var(--accent);
 	}
@@ -310,7 +313,7 @@
 	}
 
 	:global(.letter a) {
-		color: var(--accent-dim);
+		color: var(--hyperlink);
 		transition: color 0.5s;
 		text-decoration: none;
 	}
@@ -353,7 +356,7 @@
 		cursor: pointer;
 		list-style: none;
 		padding: 0.75rem 1.25rem;
-		color: var(--accent);
+		color: var(--contrast);
 		font-family: var(--font-ui);
 		line-height: calc(var(--line-height) * 2);
 		user-select: none;
@@ -361,6 +364,10 @@
 		align-items: baseline;
 		gap: 0.25rem;
 		position: relative;
+	}
+	/* keep the current (first) accordion heading in accent */
+	:global(.letter .accordion:first-of-type .accordion-title) {
+		color: var(--accent);
 	}
 
 	:global(.letter .accordion-title span) {

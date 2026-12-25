@@ -140,8 +140,8 @@ function parseInline(text: string): string {
 	});
 	html = html.replace(/\[([^\]]+)\]\(([^)]+?)(?:\s+"([^"]*)")?\)/g, (_, linkText, url, title) =>
 		title
-			? `<a href="${url}" title="${title}">${linkText}</a>`
-			: `<a href="${url}">${linkText}</a>`
+			? `<a href="${url}" title="${title}" target="_blank" rel="noopener noreferrer">${linkText}</a>`
+			: `<a href="${url}" target="_blank" rel="noopener noreferrer">${linkText}</a>`
 	);
 
 	// Strong/Emphasis

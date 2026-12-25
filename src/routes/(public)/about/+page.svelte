@@ -9,7 +9,7 @@
 	let loaded = $state(false);
 
 	const personSchema = generatePersonSchema({
-		description: 'User Interaction and Experience Designer, Full-stack Developer, and Human. Solutions Architect with 5+ years of experience building user-centered digital experiences.',
+		description: 'Full-stack developer with UX experience and a research background. 9+ years building user-centered digital experiences.',
 		image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
 		knowsAbout: [
 			'User Experience Design',
@@ -27,10 +27,10 @@
 
 <svelte:head>
 	<title>About - Aashay Mehta</title>
-	<meta name="description" content="User Interaction and Experience Designer, Full-stack Developer, and Human. Learn more about my background, skills, and approach to design and development." />
+	<meta name="description" content="Full-stack developer with UX experience. Learn more about my background, skills, and approach to design and development." />
 	<link rel="canonical" href={getCanonicalUrl('/about')} />
 	<meta property="og:title" content="About - Aashay Mehta" />
-	<meta property="og:description" content="User Interaction and Experience Designer, Full-stack Developer, and Human" />
+	<meta property="og:description" content="Full-stack developer with UX experience" />
 	<meta property="og:image" content={`${getCanonicalUrl('')}${DEFAULT_OG_IMAGE}`} />
 	<meta property="og:image:width" content="800" />
 	<meta property="og:image:height" content="800" />
@@ -53,12 +53,12 @@
 		</div>
 		<h1>Aash</h1>
 		<p>
-			Fullstack <b>Developer</b><br />
-			UI/UX <b>Designer</b><br />
+			Fullstack <b>Engineer</b><br />
+			UX/UI <b>Designer</b><br />
 		</p>
 		<Stack/>
 		<p>
-			Vancouver, CA<br />
+			Vancouver, BC<br />
 		</p>
 		<div class="desktop-only">
 			<Socials />
@@ -77,6 +77,7 @@
 		border-radius: 2rem;
 		overflow: hidden;
 	}
+
 	enhanced\:img {
 		height: 10rem;
 		width: 10rem;

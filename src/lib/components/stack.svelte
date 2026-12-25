@@ -7,7 +7,6 @@ const stack = {
 	'TypeScript': 'vscode-icons:file-type-typescript',
 	'C Sharp': 'material-icon-theme:csharp',
 	'Python': 'material-icon-theme:python',
-	'Redis': 'devicon:redis',
 };
 </script>
 

@@ -13,6 +13,9 @@
 import type { Project } from './types';
 import { ProjectService } from './services';
 
+// View type for `Projects.selected`: desc/tech are flattened for display.
+export type SelectedProject = Omit<Project, 'desc' | 'tech'> & { desc: string; tech: string[] };
+
 // FacetsClass: facets array is derived from unique tags in data [DEPRECIATED]
 class FacetsClass {
 	// Pure derivation — no side effects per Svelte 5 docs.
@@ -49,8 +52,6 @@ class projectsClass {
 	loading = $state<boolean>(false);
 	// PUBLIC error state
 	error = $state<string | null>(null);
-	// Flag to prevent redundant initializations
-	#initialized = $state<boolean>(false);
 	// PUBLIC range, state for pagination.
 	range = $state({
 		min: 0,
@@ -89,7 +90,7 @@ class projectsClass {
 		const selectedFacets = Facets.selected();
 		const selectedSet = new Set(selectedFacets); // O(1) lookup vs includes O(n)
 		
-		return this.all.reduce<Project[]>((acc, project) => {
+		return this.all.reduce<SelectedProject[]>((acc, project) => {
 			// Skip if no matching tags
 			if (!project.tags.some((tag: string) => selectedSet.has(tag))) return acc;
 			
@@ -108,7 +109,7 @@ class projectsClass {
 				}
 			}
 			
-			acc.push({ ...project, desc: desc as any, tech: techArr as any });
+			acc.push({ ...project, desc, tech: techArr });
 			return acc;
 		}, []);
 	});
@@ -117,7 +118,6 @@ class projectsClass {
 	initialize(projects: Project[]) {
 		if (projects.length > 0) {
 			this.all = projects;
-			this.#initialized = true;
 		}
 	}
 
