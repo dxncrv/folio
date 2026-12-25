@@ -129,8 +129,8 @@ function parseInline(text: string): string {
 	// Videos, Images, Links - `!![alt](src)`, `![alt](src)`, `[text](url)`
 	html = html.replace(/!!\[([^\]]*)\]\(([^)]+?)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) =>
 		title
-			? `<video controls src="${src}" alt="${alt}" title="${title}"></video>`
-			: `<video controls src="${src}" alt="${alt}"></video>`
+			? `<video controls playsinline src="${src}" alt="${alt}" title="${title}"></video>`
+			: `<video controls playsinline src="${src}" alt="${alt}"></video>`
 	);
 	html = html.replace(/!\[([^\]]*)\]\(([^)]+?)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => {
 		const img = title

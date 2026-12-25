@@ -4,6 +4,7 @@
 	import Letter from './about/blocks/letter.svelte';
 	import Stack from '$lib/components/stack.svelte';
 	import Card from '$lib/components/project-card.svelte';
+	import Contact from '$lib/components/contact.svelte';
 	import { Projects } from '$lib/store.svelte';
 	import { goto } from '$app/navigation';
 
@@ -63,6 +64,7 @@
 		</div>
 		<p class="cta"><span>Check out my</span> <span class="cta-links"><a href="/about#resume">Resume</a> or <a href="/about#papers">Publications</a></span> <span>here</span></p>
 	</div>
+	<Contact />
 </main>
 
 <style>
