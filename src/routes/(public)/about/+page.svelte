@@ -64,7 +64,7 @@
 			<Socials />
 		</div>
 	</div>
-	<Letter markdownContent={data.markdownContent} />
+	<Letter markdownContent={data.markdownContent} noIntro />
 	<div class="mobile-only">
 		<Socials />
 	</div>

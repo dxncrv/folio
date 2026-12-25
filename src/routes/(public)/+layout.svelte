@@ -3,9 +3,12 @@
 	import Header from '$lib/components/header.svelte';
 	import Timemachine from '$lib/components/timemachine.svelte';
 	import { Circle } from '$lib';
+	import { generatePersonGraph } from '$lib/seo';
+	const personGraph = generatePersonGraph();
 </script>
 <svelte:head>
 		<link rel="icon" type="image/png" href="/favicon.png" />
+		<script type="application/ld+json">{@html JSON.stringify(personGraph)}</script>
 </svelte:head>
 <Header />
 <slot />

@@ -14,7 +14,7 @@ import type { Project } from './types';
 import { ProjectService } from './services';
 
 // View type for `Projects.selected`: desc/tech are flattened for display.
-export type SelectedProject = Omit<Project, 'desc' | 'tech'> & { desc: string; tech: string[] };
+export type SelectedProject = Omit<Project, 'desc' | 'tech'> & { desc: string; tech: string[]; createdAt?: string };
 
 // FacetsClass: facets array is derived from unique tags in data [DEPRECIATED]
 class FacetsClass {
@@ -55,18 +55,18 @@ class projectsClass {
 	// PUBLIC range, state for pagination.
 	range = $state({
 		min: 0,
-		max: 3,
+		max: 5,
 		prev: () => {
-			this.range.min -= 3;
-			this.range.max -= 3;
+			this.range.min -= 5;
+			this.range.max -= 5;
 		},
 		next: () => {
-			this.range.min += 3;
-			this.range.max += 3;
+			this.range.min += 5;
+			this.range.max += 5;
 		},
 		reset: () => {
 			this.range.min = 0;
-			this.range.max = 3;
+			this.range.max = 5;
 		}
 	});
 

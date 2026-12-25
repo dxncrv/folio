@@ -1,0 +1,16 @@
+# Aashay Mehta
+
+> Full-stack developer and UX engineer with 9+ years building accessible, multilingual, production-shipped web platforms, from research to deployment. Based in Vancouver, BC.
+
+Aashay Mehta is a full-stack developer and UX engineer who thinks like a researcher, design like an architect, and code like an engineer. He builds accessible, multilingual web platforms end to end, from research and interaction design through deployment.
+
+## Pages
+
+- [Home](https://dxncrv.com/): overview, career timeline, and selected works.
+- [About](https://dxncrv.com/about): resume and publications.
+- [Projects](https://dxncrv.com/projects): case studies of shipped work.
+
+## Optional
+
+- [Resume](https://dxncrv.com/about#resume): role-by-role experience.
+- [Publications](https://dxncrv.com/about#papers): published research.

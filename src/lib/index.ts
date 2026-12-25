@@ -6,6 +6,10 @@ export { default as Circle } from './_fx/Circle.svelte';
 /**
  * Formatting Utilities
  */
+export function tidyLink(link: string): string {
+	return link.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0];
+}
+
 export function slugify(str: string): string {
 	return str
 		.toLowerCase()

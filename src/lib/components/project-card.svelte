@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Typer, slugify } from '$lib';
+    import { slugify, tidyLink } from '$lib';
     import ProjectTags from './project-tags.svelte';
     import { env } from '$env/dynamic/public';
     
@@ -19,7 +19,7 @@
         imageSrc: project.image && project.collectionId && project.id 
             ? getPBFileUrl(project.collectionId, project.id, project.image, '600x0')
             : '',
-        tidyLink: project.link.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0]
+        tidyLink: tidyLink(project.link)
     });
 </script>
 

@@ -13,16 +13,24 @@
 			resume: string;
 			pubs: string;
 		};
+		// Render only the intro (hello) letter, without the tab bar.
+		introOnly?: boolean;
+		// Drop the intro (hello) tab (used on /about where the intro lives on the homepage).
+		noIntro?: boolean;
 	}
 
-	let { markdownContent }: Props = $props();
+	let { markdownContent, introOnly = false, noIntro = false }: Props = $props();
 
 	// Use server-loaded content if available, fallback to client imports
-	const files = $derived([
-		{ name: 'Intro', content: markdownContent.hello || helloMd },
-		{ name: 'Resume', content: markdownContent.resume || resumeMd },
-		{ name: 'Papers', content: markdownContent.pubs || pubsMd }
-	]);
+	const files = $derived(
+		introOnly
+			? [{ name: 'Intro', content: markdownContent.hello || helloMd }]
+			: [
+					...(noIntro ? [] : [{ name: 'Intro', content: markdownContent.hello || helloMd }]),
+					{ name: 'Resume', content: markdownContent.resume || resumeMd },
+					{ name: 'Papers', content: markdownContent.pubs || pubsMd }
+			]
+	);
 
 	let activeTab = $state(0);
 	let isLoading = $state(!browser);
@@ -93,13 +101,16 @@
 
 <div class="letter">
 	<!-- Always render tabs for SSR -->
-	<div class="tabs">
+	<div class="tabs" class:hidden={introOnly}>
 		{#each files as file, i}
 			<button
 				id={file.name.toLowerCase()}
 				class="tab"
 				class:active={activeTab === i}
 				class:loading={isLoading}
+				role="tab"
+				aria-selected={activeTab === i}
+				aria-controls={`panel-${file.name.toLowerCase()}`}
 				onclick={() => selectTab(i)}
 				disabled={isLoading}
 			>
@@ -117,10 +128,14 @@
 		{/if}
 	</div>
 	
-	<!-- Always render content for SSR, show loading overlay on top -->
+	<!-- Render every panel in SSR (hidden attr) so crawlers/AI read all content; toggle visibility client-side -->
 	<div class="content-wrapper">
-		{@html parseMarkdown(files[activeTab].content)}
-		
+		{#each files as file, i}
+			<div class="panel" hidden={activeTab !== i} role="tabpanel" id={`panel-${file.name.toLowerCase()}`}>
+				{@html parseMarkdown(file.content)}
+			</div>
+		{/each}
+
 		{#if isLoading}
 			<div class="content-loading-overlay">
 				<div class="loading-shimmer"></div>
@@ -154,6 +169,9 @@
 		top: -2.75rem;
 		display: flex;
 		gap: 0.5rem;
+	}
+	.tabs.hidden {
+		display: none;
 	}
 	.tab {
 		background: none;
@@ -214,6 +232,16 @@
 		min-height: 200px;
 	}
 
+	/* Each panel keeps the markdown's vertical rhythm; hidden panels stay hidden */
+	.panel {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+	.panel[hidden] {
+		display: none;
+	}
+
 	.content-loading-overlay {
 		position: absolute;
 		top: 0;
@@ -256,6 +284,9 @@
 
     :global(.letter h2) {
         margin-left: 1.5rem;
+    }
+    :global(.letter .hi) {
+        color: var(--accent);
     }
 	:global(.letter .img-wrapper) {
 		width: 100%;

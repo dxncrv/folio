@@ -1,7 +1,7 @@
 <script lang="ts">
     import Card from '$lib/components/project-card.svelte';
     import { Facets, Projects } from '$lib/store.svelte';
-    import { getCanonicalUrl } from '$lib/seo';
+    import { getCanonicalUrl, PERSON_ID } from '$lib/seo';
     import type { PageData } from './$types';
 
     let { data } = $props<{ data: PageData }>();
@@ -112,7 +112,7 @@
 					"name": p.title,
 					"description": p.desc,
 					"image": p.image,
-					"keywords": p.tags.join(', ')
+					"keywords": p.tags.join(', '), "creator": { "@id": PERSON_ID }
 				}))
 			)}
 		}
@@ -124,8 +124,8 @@
 	<!-- Cold-start: page shell is already visible; skeleton signals something is loading -->
 	<main class="skeleton-view">
 		<div id="view">
-			{#each [0, 1, 2] as _}
-				<div class="card-skeleton shimmer"></div>
+			{#each [0, 1, 2, 3, 4] as _}
+				<div class="card-wrapper"><div class="card-skeleton shimmer"></div></div>
 			{/each}
 		</div>
 	</main>
@@ -176,14 +176,15 @@
     }
     #view {
         width: 100%;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(0, 25rem));
-        gap: 2rem;
+        display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 2rem;
         align-items: start;
     }
     .card-wrapper {
-        width: 100%;
+        flex: 0 1 25rem;
+        max-width: 25rem;
     }
     .btn-wrapper {
         display: flex;
@@ -208,8 +209,10 @@
         }
         #view {
             padding: 1rem;
-            grid-template-columns: 1fr;
             gap: 1.5rem;
+        }
+        .card-wrapper {
+            flex-basis: 100%;
         }
         .card-wrapper.fade-in {
             animation: fadeIn 0.4s ease-out forwards;

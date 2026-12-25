@@ -72,8 +72,71 @@ export const SITE_AUTHOR = {
 		'https://github.com/dxncrv',
 		'https://www.linkedin.com/in/dxncrv/',
 		'https://www.instagram.com/dxncrv/'
+	],
+	knowsAbout: [
+		'Full-stack development',
+		'UX / UI design',
+		'Svelte',
+		'TypeScript',
+		'SvelteKit',
+		'PocketBase',
+		'accessibility',
+		'multilingual web platforms'
 	]
 };
+
+export const PERSON_ID = `${SITE_URL}/#person`;
+
+/** Unified Person + WebSite graph with a stable @id, referenced by other pages. */
+export function generatePersonGraph(): object {
+	return {
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'Person',
+				'@id': PERSON_ID,
+				name: SITE_AUTHOR.name,
+				url: SITE_AUTHOR.url,
+				jobTitle: SITE_AUTHOR.jobTitle,
+				image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+				sameAs: SITE_AUTHOR.socials,
+				knowsAbout: SITE_AUTHOR.knowsAbout
+			},
+			{
+				'@type': 'WebSite',
+				'@id': `${SITE_URL}/#website`,
+				name: `${SITE_AUTHOR.name} — Portfolio`,
+				url: SITE_URL,
+				publisher: { '@id': PERSON_ID }
+			}
+		]
+	};
+}
+
+/** ProfilePage for the homepage, pointing at the shared Person node. */
+export function generateProfilePage(): object {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'ProfilePage',
+		url: SITE_URL,
+		mainEntity: { '@id': PERSON_ID }
+	};
+}
+
+/** ItemList of projects, each naming the shared Person as creator. */
+export function generateItemList(items: Array<{ title: string; url: string }>): object {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		itemListElement: items.map((item, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			url: getCanonicalUrl(item.url),
+			name: item.title,
+			creator: { '@id': PERSON_ID }
+		}))
+	};
+}
 
 /**
  * Default Open Graph image
