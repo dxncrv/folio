@@ -13,6 +13,8 @@
 		'After Effects': 'logos-adobe-after-effects',
 		'Illustrator': 'logos:adobe-illustrator',
 		'Premiere Pro': 'logos:adobe-premiere',
+		'PocketBase': 'thesvg-color:pocketbase',
+		'Railway': 'devicon:railway',
 		'Unity': 'material-icon-theme:unity',
 		'C Sharp': 'material-icon-theme:csharp',
 		'Rhino': 'simple-icons:rhinoceros',
