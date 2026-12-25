@@ -47,10 +47,11 @@
 				<enhanced:img class="headshot" src="/static/assets/aashay.jpg" alt="Aashay Mehta" />
 				<p class="titles">Senior Fullstack <b>Engineer</b><br />UX/UI <b>Designer</b></p>
 				<Stack />
+				<p class="location">Vancouver, BC</p>
 			</div>
 			<Letter markdownContent={{ hello: '', resume: '', pubs: '' }} introOnly />
 		</div>
-		<p class="cta">Check out my <a href="/about#resume">Resume</a> or <a href="/about#papers">Publications</a> here</p>
+		<p class="cta"><span>Check out my</span> <span class="cta-links"><a href="/about#resume">Resume</a> or <a href="/about#papers">Publications</a></span> <span>here</span></p>
 	</div>
 	<h2 class="works-title">Selected Works</h2>
 	<div class="works-grid">
@@ -81,13 +82,13 @@
 		justify-content: center;
 		align-items: center;
 		gap: 2rem;
-		padding: 5rem 1rem 4rem;
+		padding: 5rem 0 4rem;
 	}
 
 	.timeline-wrap {
 		width: min(900px, 100%);
 		margin-top: 4rem;
-		padding: 0 0.5rem;
+		padding: 0 1.5rem;
 	}
 
 	.stack-side {
@@ -107,6 +108,13 @@
 		text-align: center;
 		font-size: calc(var(--font-size) * 1.15);
 		line-height: calc(var(--line-height) * 1.5);
+	}
+	.location {
+		margin: 0;
+		text-align: center;
+		font-family: var(--font-read);
+		font-size: 0.85rem;
+		color: var(--font-color);
 	}
 
 	.letter-wrap {
@@ -157,6 +165,7 @@
 		width: 100%;
 		max-width: 1200px;
 		margin: 2.5rem auto 0;
+		padding: 0 1rem;
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 2rem;
@@ -190,6 +199,13 @@
 		margin-top: 1.5rem;
 	}
 
+	@media (max-width: 900px) {
+		.works-grid { grid-template-columns: repeat(2, 1fr); }
+	}
+	@media (max-width: 520px) {
+		.works-grid { grid-template-columns: 1fr; }
+	}
+
 
 	@media (max-width: 768px) {
 		main {
@@ -203,6 +219,16 @@
 			font-size: 4rem;
 			text-wrap: wrap;
 			text-align: center;
+		}
+		.works-title {
+			font-size: 4rem;
+		}
+		.cta span {
+			display: none;
+		}
+		.cta .cta-links {
+			display: block;
+			margin: 0.5rem 0;
 		}
 	}
 </style>
