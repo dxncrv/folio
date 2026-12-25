@@ -6,10 +6,6 @@ Modular architecture: ChatAuth, ChatHeader, ChatMessages, ChatInput, ChatEditMod
 	import { fade } from 'svelte/transition';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { talkAuth } from './chat/talk-auth.svelte';
-	import PocketBase from 'pocketbase';
-	import { env } from '$env/dynamic/public';
-
-	import { talkMessages } from './chat/talk-messages.svelte';
 	import ChatAuth from './chat/ChatAuth.svelte';
 	import ChatHeader from './chat/ChatHeader.svelte';
 	import ChatMessages from './chat/ChatMessages.svelte';
@@ -33,73 +29,11 @@ Modular architecture: ChatAuth, ChatHeader, ChatMessages, ChatInput, ChatEditMod
 	const isLoading = $derived(talkAuth.checkingSession);
 	const isAuthenticated = $derived(talkAuth.authenticated);
 
-	// Session restoration on mount
+	// Session restoration on mount (chat unwired from the messages collection)
 	$effect(() => {
 		(async () => {
 			await talkAuth.restoreSession();
-			if (talkAuth.authenticated) {
-				talkMessages.setUsername(talkAuth.username);
-				await talkMessages.fetch();
-			}
 		})();
-	});
-
-	// PB Realtime updates with visibility optimization
-	$effect(() => {
-		if (!isLive || !isAuthenticated) return;
-		
-		let pb: PocketBase | null = null;
-		let liveTimeout: ReturnType<typeof setTimeout> | null = null;
-		
-		const startRealtime = () => {
-			console.log('[Talk] 🔄 Realtime started');
-			const url = env.PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090';
-			pb = new PocketBase(url);
-			
-			try {
-				pb.collection('messages').subscribe('*', (e) => {
-					talkMessages.handleRealtimeEvent(e.action, e.record);
-				});
-			} catch (e) {
-				console.error('PB Subscribe error', e);
-			}
-		};
-
-		const stopRealtime = () => {
-			if (pb) {
-				pb.collection('messages').unsubscribe('*');
-				pb = null;
-				console.log('[Talk] ⏹️ Realtime stopped');
-			}
-		};
-
-		const handleVisibility = () => {
-			if (document.visibilityState === 'visible') {
-				if (!pb) {
-					startRealtime();
-					talkMessages.fetch(); // Refresh to catch up
-				}
-			} else {
-				stopRealtime();
-			}
-		};
-
-		// Initial start
-		startRealtime();
-		document.addEventListener('visibilitychange', handleVisibility);
-
-		// 5-minute timeout for live mode
-		liveTimeout = setTimeout(() => {
-			console.log('[Talk] ⏱️ Live mode timed out');
-			stopRealtime();
-			isLive = false;
-		}, 5 * 60 * 1000);
-
-		return () => {
-			stopRealtime();
-			document.removeEventListener('visibilitychange', handleVisibility);
-			if (liveTimeout) clearTimeout(liveTimeout);
-		};
 	});
 
 	function openEditModal(msg: TalkMessage) {
