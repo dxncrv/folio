@@ -35,10 +35,21 @@
 
 <main>
 	<!-- <p>I make webs</p> -->
-	<h1>Aash</h1>
+	<h1>Aash<span class="sr-only">ay Mehta</span></h1>
 	<Socials />
 	<div class="timeline-wrap">
 		<CareerTimeline />
+	</div>
+	<h2 class="works-title">Selected Works</h2>
+	<div class="works-grid">
+		{#each works as project (project.title)}
+			<div class="work">
+				<Card {project} />
+			</div>
+		{/each}
+	</div>
+	<div class="see-more">
+		<button class="primary" onclick={() => goto('/projects')}>See other Projects</button>
 	</div>
 	<div class="letter-wrap">
 		<div class="letter-row">
@@ -52,20 +63,21 @@
 		</div>
 		<p class="cta"><span>Check out my</span> <span class="cta-links"><a href="/about#resume">Resume</a> or <a href="/about#papers">Publications</a></span> <span>here</span></p>
 	</div>
-	<h2 class="works-title">Selected Works</h2>
-	<div class="works-grid">
-		{#each works as project (project.title)}
-			<div class="work">
-				<Card {project} />
-			</div>
-		{/each}
-	</div>
-	<div class="see-more">
-		<button class="primary" onclick={() => goto('/projects')}>See other Projects</button>
-	</div>
 </main>
 
 <style>
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
 	h1 {
 		user-select: none;
 		color: var(--accent);
@@ -149,7 +161,7 @@
 	}
 
 	.works-title {
-		margin: 4rem 0 0;
+		margin: 2rem 0 0;
 		font-family: var(--font-ui);
 		color: var(--accent);
 		font-size: 5rem;

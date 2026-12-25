@@ -108,7 +108,7 @@
 			border: none;
 			border-top: 1px solid var(--font-dim);
 			border-bottom: 1px solid var(--font-dim);
-			width: auto;
+			width: 100%;
 		}
 	}
 </style>
